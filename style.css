@@ -1,0 +1,295 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+*:not(dialog) {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+#root,
+#__next {
+  isolation: isolate;
+}
+
+/* Start From Here */
+:root {
+  --ink: #12172b;
+  --ink-deep: #0b0e1c;
+  --parchment: #f6f1e4;
+  --parchment-dim: #e8e0cc;
+  --gold: #d9b46a;
+  --text-dim: #8b91ad;
+
+  --pyro: #e85d3f;
+  --dendro: #7fc241;
+
+  --accent: var(--gold);
+  --accent-soft: rgba(217, 180, 106, 0.16);
+}
+body {
+  background: var(--ink);
+  font-family: "Inter", sans-serif;
+  line-height: 1.5;
+  color: var(--parchment);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 20px;
+  overflow-x: hidden;
+}
+
+.card {
+  width: 100%;
+  max-width: 620px;
+  background-color: var(--parchment);
+  padding: 38px 34px 32px;
+  border-radius: 20px;
+  position: relative;
+  color: black;
+}
+
+.q-meta {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.q-count {
+  color: #8a8672;
+  font-weight: 600;
+  font-size: 12px;
+}
+.q-text {
+  font-family: "Cinzel", serif;
+  font-size: clamp(19px, 3.2vw, 23px);
+  line-height: 1.45;
+  font-weight: 600;
+  margin-bottom: 26px;
+  min-height: 56px;
+}
+
+.intro-title {
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-family: "Cinzel", serif;
+  line-height: 1.45;
+  font-weight: 600;
+  min-height: 56px;
+  align-items: center;
+}
+
+.intro-des {
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  color: var(--ink-deep);
+  margin-bottom: 8px;
+}
+
+#goodLuck {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.q-image {
+  display: none;
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.q-options {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.option {
+  text-align: left;
+  background-color: white;
+  border: 1.5px solid rgba(18, 23, 43, 0.12);
+  border-radius: 11px;
+  padding: 14px 16px;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-deep);
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    background 0.2s ease;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--accent);
+  cursor: pointer;
+  transform: translateX(3px);
+}
+
+.option.correct {
+  border-color: var(--dendro);
+  background: rgba(127, 194, 65, 0.1);
+}
+
+.option.wrong {
+  border-color: var(--pyro);
+  background: rgba(232, 93, 63, 0.08);
+}
+
+.option.fade {
+  opacity: 0.45;
+}
+
+.nextQ {
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+}
+.intro.hide {
+  display: none;
+}
+
+.quiz {
+  display: none;
+}
+
+.quiz.show {
+  display: flex;
+  flex-direction: column;
+}
+
+.quiz.hide {
+  display: none;
+}
+
+.btn {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 11px 22px;
+  border-radius: 9px;
+  border: none;
+  display: none;
+  background: var(--ink-deep);
+  color: white;
+  align-items: center;
+  transition:
+    transform 0.15s ease,
+    background 0.2s ease;
+}
+.btn.show {
+  display: inline-block;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  background: var(--accent);
+  cursor: pointer;
+}
+
+.results {
+  display: none;
+  text-align: center;
+}
+.results.show {
+  display: block;
+}
+
+.score-row {
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.score-row .score-num {
+  font-family: "Cinzel", serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink-deep);
+}
+
+.score-row .lbl {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9a9580;
+  margin-top: 2px;
+  margin-bottom: 40px;
+}
+
+.restart-btn {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 26px;
+  background: transparent;
+  border-radius: 9px;
+  border: 1.5px solid var(--ink-deep);
+  transition: all 0.2s ease;
+}
+
+.restart-btn:hover {
+  background: var(--ink-deep);
+  color: white;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 20px 24px;
+  }
+}
