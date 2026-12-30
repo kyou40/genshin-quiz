@@ -165,9 +165,9 @@ function showResults() {
 function restart() {
   current = 0;
   score = 0;
-  quiz.classList.add("show");
+  results.remove("show");
   results.classList.add("hide");
-  loadQuestion();
+  startQuiz();
 }
 function startQuiz() {
   intro.classList.add("hide");
@@ -179,7 +179,7 @@ nextBtn.addEventListener("click", () => nextQuestion());
 document
   .getElementById("restartBtn")
   .addEventListener("click", () => restart());
-loadQuestion();
+
 document
   .getElementById("startBtn")
   .addEventListener("click", () => startQuiz());
