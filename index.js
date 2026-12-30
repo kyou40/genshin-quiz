@@ -165,8 +165,8 @@ function showResults() {
 function restart() {
   current = 0;
   score = 0;
-  quiz.classList.add("show");
   quiz.classList.remove("hide");
+  quiz.classList.add("show");
   results.classList.add("hide");
   loadQuestion();
 }
